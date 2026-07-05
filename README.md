@@ -1,7 +1,7 @@
 "# task-manager-project" 
-# Task Manager CLI
+# Task Manager 
 
-A command-line task manager built with Node.js.
+A simple task management web application built with Node.js and Express.
 
 ⚠️ This project is under active development.
 
@@ -10,18 +10,21 @@ A command-line task manager built with Node.js.
 - Create tasks
 - Edit tasks
 - Delete tasks
-- Import tasks from CSV
-- Export tasks to CSV
-- Download tasks from URL
+  
 
 ## Technologies
 
 - Node.js
-- Inquirer
+- Express.js
 - Axios
-- CSV Parse
-- CSV Stringify
+- Ajax
+  
+## Project Evolution
 
+- Started as a command-line application.
+- Refactored into an Express-based web application.
+- Implemented CRUD operations through HTTP routes.
+- Added AJAX for dynamic task operations without page reloads.
 ## Setup
 
 1. Clone the repository
@@ -33,12 +36,3 @@ npm install
 
 3. Create a `.env` file from `.env.example`
    
-## Roadmap
-
-- [x] CRUD operations
-- [x] CSV import/export
-- [x] Download CSV from URL
-- [ ] Search tasks
-- [ ] Categories
-- [ ] SQLite support
-- [ ] REST API
