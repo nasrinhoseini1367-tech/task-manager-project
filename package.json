@@ -4,6 +4,7 @@
     "chalk": "^5.6.2",
     "csv": "^6.5.1",
     "dotenv": "^17.4.2",
+    "express": "^5.2.1",
     "inquirer": "^14.0.2"
   },
   "devDependencies": {

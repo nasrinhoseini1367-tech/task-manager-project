@@ -22,8 +22,8 @@ export default class Task {
         return this.#completed;
     }
     set title(value) {
-        if (typeof value !== "string" || value.trim().length <= 3) {
-            throw new Error("value must be a strin containing more than 3 characters");
+        if (typeof value !== "string" || value.trim().length < 3) {
+            throw new Error("value must be a string containing at least 3 characters");
         }
         this.#title = value;
     }

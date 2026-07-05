@@ -1,36 +1,14 @@
+import path from "path";
+
 import "dotenv/config";
-import chalk from "chalk";
+import express from "express";
 
-import Action from "./action.js";
-
-const error = chalk.redBright.bold;
-const warn = chalk.yellowBright.bold;
-const command = process.argv[2];
-const commands = ["list", "add", "delete", "delete-all", "edit", "export", "import", "download"];
-if (command) {
-    if (command === "list") {
-        Action.list();
-    } else if (command === "add") {
-        Action.add();
-    } else if (command === "delete") {
-        Action.delete();
-    } else if (command === "delete-all") {
-        Action.deleteAll();
-    } else if (command === "edit") {
-        Action.edit();
-    } else if (command === "export") {
-        Action.export();
-    } else if (command === "import") {
-        Action.importTasks();
-    } else if (command === "download") {
-        Action.download();
-    } else {
-        throw new Error(`${error("Invalid command")}
-valid commanda are:
-${warn(commands.join("\n"))}`);
-    }
-} else {
-    throw new Error(`${error("you have to enter a command")}
-commands are:
-${warn(commands.join("\n"))}`);
-}
+import getRoutes from "./get-routes.js";
+import postRoutes from "./post-routes.js";
+const app = express();
+app.use(express.urlencoded({ extended: false }));
+app.use(express.json());
+app.use(express.static(path.join(import.meta.dirname, "public")));
+app.use(getRoutes);
+app.use(postRoutes);
+app.listen(3000);
