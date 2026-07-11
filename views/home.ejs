@@ -1,9 +1,3 @@
-import express from "express";
-import Task from "./task.js";
-const router = express.Router();
-router.get("/", (req, res) => {
-    const tasks = Task.getAllTasks();
-    res.send(`
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -26,20 +20,20 @@ router.get("/", (req, res) => {
 		</div>
 		</form>
 		<div class="tasks">
+			<% if(tasks.length){%>
 			<ul class="list-group" >
-				${tasks.map((item) => {
-                    return `<li class="list-group-item d-flex justify-content-between align-items-center" data-id="${item.id}">
-				<label>${item.title}</label><div class=" buttons d-flex align-items-center gap-2">  <span class="badge text-bg-warning">${item.completed ? "completed" : "in progress"}</span> <button  class="toggle-btn">Toggle</button>  <button class="edit-btn" >Edit</button>  <button  class="delete-btn">Delete</button></div>
-			</li>`;
-                })}
+				<% for(let task of tasks){%>
+					<%- include("task",{task})
+%>			<%}%>
 			
 			</ul>
+			<%}else{%>
+				<h2 class="text-center">There is not any task</h2>
+				<%}%>
 		</div>
 	
 	</div>
 	<script src="js/axios.js"></script>
 	<script src="js/scripts.js"></script>
 </body>
-</html>`);
-});
-export default router;
+</html>

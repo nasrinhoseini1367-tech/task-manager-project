@@ -59,6 +59,10 @@ list.addEventListener("click", async (event) => {
                 const response = await axios.post("/delete-task", { id });
                 if (response.data === true) {
                     target.closest("li").remove();
+                    if (!document.querySelectorAll("li").length) {
+                        const ul = document.querySelector("ul");
+                        ul.outerHTML = '<h2 class="text-center">There is not any text</h2>';
+                    }
                 } else {
                     alert("Something went wrong");
                 }
