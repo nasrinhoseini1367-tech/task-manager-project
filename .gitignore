@@ -1,2 +1,3 @@
 .git-backup/ 
 node_modules/ 
+backend/models/db.json 
