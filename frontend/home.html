@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="stylesheet" href="public/css/bootstrap.css">
+	<link rel="stylesheet" href="public/css/style.css">
+	<title>Task Manager App</title>
+</head>
+<body>
+	<div class="container mt-5">
+		<h1 class="text-center mb-4">Task Manager App</h1>
+		<div class="form" id="myForm">
+		<div  class="new-task card p-3 mb-4">
+		<div class="input-group mb-3">
+			<input type="text" class="form-control" name="title" placeholder="Enter a new title" id="my-input">
+			<button type="button" class="btn btn-primary" id="add-button" >Add new task</button>
+		</div>
+			<label class="form-check-label" for="taskcompleted">
+				<input class="form-check-input"  id="taskcompleted" type="checkbox" name="completed" value="false">
+				The task is completed
+			</label>
+		</div>
+	</div>
+
+		<div class=" mb-4  align-items-center me-3">
+			<label class="me-3 ">Status: </label>
+			<input type="radio" name="status" value="" id="all" checked>
+			<label>All</label>
+			<input type="radio" name="status" value="true" id="completed" >
+			<label>Completed</label>
+			<input type="radio" name="status" value="false" id="in-progress">
+			<label>In progress</label>
+		</div>
+		<div class="tasks">
+			
+			<ul class="list-group d-none" >
+				
+					
+			
+			
+			</ul>
+			
+				<h2 class="text-center d-none">There is not any task</h2>
+				
+		</div>
+		<div col-12>
+			<div id="pagination" class=" justify-content-center mt-3 align-items-center d-flex d-none">
+				<button id="prev-button" class="btn btn-primary">&leftarrow;</button>
+				<label id="page-label" class="mx-3">page 1 of 1</label>
+				<button  id="next-button" class="btn btn-primary">&rightarrow;</button>
+			</div>
+		</div>
+	
+	</div>
+	<script src="public/js/axios.js"></script>
+	<script src="public/js/scripts.js"></script>
+</body>
+</html>

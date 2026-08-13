@@ -1,2 +1,2 @@
-.env
-test.csv
+.git-backup/ 
+node_modules/ 
